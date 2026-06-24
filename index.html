@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Влад & Диана — Свадебное приглашение</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            /* Вариант 1: Нежнейший пудрово-кремовый градиент */
+            background: linear-gradient(135deg, #fff9f6 0%, #f3e1dc 100%);
+            color: #614e49;
+        }
+
+        /* ПЛАВНЫЕ ЛЕПЕСТКИ И БЛИКИ */
+        .rose-container { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            pointer-events: none; 
+            z-index: 1; 
+        }
+        
+        .rose-petal { 
+            position: absolute; 
+            top: -30px; 
+            pointer-events: none; 
+            animation: softDrift linear infinite; 
+            opacity: 0;
+            user-select: none;
+            color: #dcbab1; /* Нежно-розовый тон для иконок */
+        }
+        
+        @keyframes softDrift {
+            0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.6; }
+            85% { opacity: 0.6; }
+            100% { transform: translateY(105vh) translateX(40px) rotate(120deg) scale(1.1); opacity: 0; }
+        }
+
+        .wrapper { 
+            width: 100%; 
+            max-width: 415px; 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px 15px; 
+            z-index: 10; 
+        }
+        
+        /* ЭКРАНЫ */
+        .screen { display: none; width: 100%; text-align: center; }
+        .screen.active { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            animation: MagnoliaFade 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards; 
+        }
+        @keyframes MagnoliaFade { 
+            from { opacity: 0; transform: scale(0.97); } 
+            to { opacity: 1; transform: scale(1); } 
+        }
+
+        /* МЯГКАЯ СЛОВОНАЯ КАРТОЧКА */
+        .magnolia-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 45px 22px;
+            box-shadow: 0 15px 35px rgba(162, 123, 113, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .monogram {
+            font-size: 1.4rem;
+            color: #a27b71; /* Пыльная роза */
+            font-style: italic;
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(162, 123, 113, 0.2);
+            padding-bottom: 6px;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .tagline { font-size: 0.75rem; letter-spacing: 2px; color: #917e79; text-transform: uppercase; font-family: sans-serif; }
+        .guest-name { font-size: 2.1rem; font-weight: 400; color: #4a3b37; }
+        
+        /* КНОПКА ЦВЕТА ПЫЛЬНОЙ РОЗЫ */
+        .btn-rose {
+            background: #a27b71;
+            color: #ffffff;
+            border: none;
+            padding: 16px 40px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border-radius: 25px;
+            font-family: sans-serif;
+            box-shadow: 0 5px 15px rgba(162, 123, 113, 0.3);
+        }
+        .btn-rose:hover { 
+            background: #8f6960;
+            box-shadow: 0 7px 20px rgba(162, 123, 113, 0.45);
+        }
+
+        .invitation-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #6b5a55;
+        }
+        
+        /* ТАЙМЕР В ПУДРОВЫХ ТОНАХ */
+        .timer-section { 
+            background: rgba(254, 249, 247, 0.7); 
+            padding: 18px 10px; 
+            border-radius: 14px; 
+            border: 1px solid rgba(162, 123, 113, 0.15);
+        }
+        .timer-row { display: flex; justify-content: center; gap: 14px; }
+        .time-cell { display: flex; flex-direction: column; min-width: 50px; }
+        .val { font-size: 1.6rem; font-weight: bold; color: #a27b71; }
+        .lbl { font-size: 0.65rem; color: #917e79; margin-top: 4px; text-transform: uppercase; font-family: sans-serif; }
+        .sep { font-size: 1.4rem; color: #d6c5be; align-self: center; margin-top: -14px; }
+
+        /* ИНФО-СЕТКА */
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
+        .details-box { 
+            padding: 16px 12px; font-size: 0.9rem; background: rgba(254, 249, 247, 0.6); 
+            border: 1px solid rgba(162, 123, 113, 0.1); border-radius: 10px; color: #614e49; line-height: 1.5;
+        }
+        .details-box h4 { font-size: 0.7rem; letter-spacing: 1.5px; margin-bottom: 6px; color: #a27b71; text-transform: uppercase; font-family: sans-serif; }
+        .full-width { grid-column: span 2; text-align: center; }
+        
+        .btn-map {
+            display: inline-block; background: transparent; color: #a27b71; border: 1px solid #a27b71;
+            padding: 7px 18px; font-size: 0.75rem; margin-top: 10px; text-decoration: none; border-radius: 20px; transition: all 0.2s; font-family: sans-serif;
+        }
+        .btn-map:hover { background: #a27b71; color: #ffffff; }
+
+        /* RSVP */
+        .rsvp-section { background: rgba(254, 249, 247, 0.7); border: 1px solid rgba(162, 123, 113, 0.15); padding: 20px 15px; border-radius: 14px; }
+        .rsvp-buttons { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+        .rsvp-btn { padding: 12px 0; cursor: pointer; font-size: 0.8rem; width: 46%; font-weight: bold; border-radius: 25px; transition: all 0.2s; font-family: sans-serif; }
+        .btn-yes { background: #a27b71; color: #ffffff; border: none; }
+        .btn-yes:hover { background: #8f6960; }
+        .btn-no { background: transparent; color: #917e79; border: 1px solid #dcc8c4; }
+        .btn-no:hover { background: rgba(255,255,255,0.5); }
+        
+        .status-msg { margin-top: 12px; font-size: 0.85rem; display: none; color: #a27b71; font-weight: bold; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+
+    <!-- ЭЛЕМЕНТЫ ФОНА (НЕЖНЫЙ ДРЕЙФ) -->
+    <div class="rose-container" id="rose-space"></div>
+
+    <div class="wrapper">
+        <!-- ЭКРАН 1 -->
+        <div id="scr-envelope" class="screen active">
+            <div class="magnolia-card">
+                <div class="monogram">V & D</div>
+                <div class="tagline">ПРИГЛАШЕНИЕ НА СВАДЬБУ</div>
+                <h1 class="guest-name">Дорогой Гость</h1>
+                <button class="btn-rose" onclick="openMagnolia()">Открыть</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2 -->
+        <div id="scr-main" class="screen">
+            <div class="magnolia-card">
+                <div class="monogram">Влад & Диана</div>
+                <div class="tagline" style="margin-bottom: -10px;">РАДЫ РАЗДЕЛИТЬ С ВАМИ</div>
+                
+                <p class="invitation-text">
+                    Один день в нашей жизни станет особенным. Мы приглашаем вас провести его вместе с нами, в атмосфере тепла, гармонии и любви.
+                </p>
+                
+                <!-- ТАЙМЕР -->
+                <div class="timer-section">
+                    <div class="timer-row">
+                        <div class="time-cell"><span id="days">00</span><span class="lbl">дней</span></div>
+                        <div class="sep">:</div>
+                        <div class="time-cell"><span id="hours">00</span><span class="lbl">часов</span></div>
+                        <div class="sep">:</div>
+                        <div class="time-cell"><span id="minutes">00</span><span class="lbl">минут</span></div>
+                        <div class="sep">:</div>
+                        <div class="time-cell"><span id="seconds">00</span><span class="lbl">секунд</span></div>
+                    </div>
+                </div>
+
+                <!-- ДЕТАЛИ -->
+                <div class="details-grid">
+                    <div class="details-box">
+                        <h4>КОГДА</h4>
+                        <strong style="color: #4a3b37;">20 Сентября</strong><br>2027 года
+                    </div>
+                    <div class="details-box">
+                        <h4>ПРОГРАММА</h4>
+                        Никах — 14:00<br>Банкет — 18:00
+                    </div>
+                    <div class="details-box full-width">
+                        <h4>МЕСТО СБОРА</h4>
+                        Ресторанный комплекс «Жемчужина»<br>
+                        <span style="font-size: 0.8rem; opacity: 0.8;">г. Ташкент, ул. Навои, д. 12</span><br>
+                        <a href="https://maps.google.com" target="_blank" class="btn-map">Карта проезда</a>
+                    </div>
+                </div>
+
+                <!-- RSVP -->
+                <div class="rsvp-section">
+                    <div style="font-weight: bold; color: #4a3b37; font-size: 1rem;">Подтвердите присутствие</div>
+                    <p style="font-size: 0.75rem; color: #917e79; margin-top: 4px;">Просим ответить до 01.09.2027</p>
+                    <div class="rsvp-buttons">
+                        <button class="rsvp-btn btn-yes" onclick="reply('Да')">Я приду</button>
+                        <button class="rsvp-btn btn-no" onclick="reply('Нет')">Не смогу</button>
+                    </div>
+                    <div class="status-msg" id="status-text"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openMagnolia() { 
+            document.getElementById('scr-envelope').classList.remove('active'); 
+            document.getElementById('scr-main').classList.add('active'); 
+        }
+
+        function reply(ans) { 
+            const t = document.getElementById('status-text'); 
+            t.style.display = 'block'; 
+            t.innerHTML = ans === 'Да' ? "Чудесно! С нетерпением ждём встречи! 💕" : "Очень жаль. Спасибо, что предупредили."; 
+        }
+        
+        // Обратный отсчет
+        const targetDate = new Date("Sep 20, 2027 14:00:00").getTime();
+        function updateTimer() {
+            const diff = targetDate - new Date().getTime();
+            if (diff <= 0) { document.querySelector(".timer-row").innerHTML = "<div>ДО ВСТРЕЧИ! ✨</div>"; return; }
+            const d = Math.floor(diff/(1000*60*60*24)), h = Math.floor((diff%(1000*60*60*24))/(1000*60*60)), m = Math.floor((diff%(1000*60))/(1000*60)), s = Math.floor((diff%(1000*60))/1000);
+            document.getElementById("days").innerText = String(d).padStart(2,'0'); document.getElementById("hours").innerText = String(h).padStart(2,'0'); document.getElementById("minutes").innerText = String(m).padStart(2,'0'); document.getElementById("seconds").innerText = String(s).padStart(2,'0');
+        }
+        setInterval(updateTimer, 1000); updateTimer();
+
+        // Частицы: 🌸 - лепесток, ✧ - мягкий блик, ◦ - пудровая точка
+        const petals = ['🌸', '✧', '◦', '❀'];
+
+        function spawnPetal() {
+            const space = document.getElementById('rose-space'); if(!space) return;
+            const item = document.createElement('div'); item.className = 'rose-petal';
+            item.innerText = petals[Math.floor(Math.random() * petals.length)];
+            item.style.left = Math.random() * 100 + 'vw'; 
+            item.style.fontSize = (Math.random() * 8 + 12) + 'px'; 
+            
+            const duration = Math.random() * 5 + 6; // Медленный дрейф от 6 до 11 сек
+            item.style.animationDuration = duration + 's';
+            
+            space.appendChild(item); 
+            setTimeout(() => { item.remove(); }, duration * 1000);
+        }
+        setInterval(spawnPetal, 500); // Редкое появление, чтобы фон оставался чистым
+    </script>
+</body>
+</html>
